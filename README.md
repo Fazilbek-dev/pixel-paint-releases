@@ -31,8 +31,10 @@ To update later, see [Updates](#updates).
    (glass, liquids, leaves) showing what is behind them. It switches the view to Material Preview, the
    scene to the Standard view transform and the add-on's materials to their flat mode. Click again to
    restore your viewport, color and material settings.
-4. Press **Ctrl+Alt+P** over the 3D View (or click **Paint on Model**) and paint with the left mouse button.
-   **Esc** or right click ends the tool.
+4. Click **Paint on Model** (or press **Ctrl+Alt+P** over the 3D View) and paint with the left mouse button
+   on any model that has a pixel texture: the model under the mouse is the one painted. The button turns
+   into **Stop Painting**; click it (or press Ctrl+Alt+P, Esc or right click) to stop. Painting on the model
+   works in Object Mode.
 5. Save the .blend. Painted textures are packed into the file automatically (can be turned off in the
    add-on preferences). **Pack** / **Save PNG** in the Texture panel do it by hand.
 
