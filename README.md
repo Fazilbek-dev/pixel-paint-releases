@@ -27,9 +27,10 @@ To update later, see [Updates](#updates).
 2. In **Pixel Paint > UV**, set **Pixels per Meter** (for example 16) and click **Pixel Unwrap**. The panel
    shows the density the texture really has; if it differs from the setting, **Use** takes it over.
    Every face now gets the same pixel size and every island starts on a whole pixel.
-3. Click **Pixel View** to see the texture with exact colors: textured shading and the Standard view
-   transform instead of AgX / Filmic, which wash bright colors out on screen. Click again to restore your
-   viewport and color settings.
+3. Click **Pixel View** to see the texture as it is: exact colors with no lighting, and see-through pixels
+   (glass, liquids, leaves) showing what is behind them. It switches the view to Material Preview, the
+   scene to the Standard view transform and the add-on's materials to their flat mode. Click again to
+   restore your viewport, color and material settings.
 4. Press **Ctrl+Alt+P** over the 3D View (or click **Paint on Model**) and paint with the left mouse button.
    **Esc** or right click ends the tool.
 5. Save the .blend. Painted textures are packed into the file automatically (can be turned off in the
@@ -130,6 +131,11 @@ stroke takes about 0.5 ms on a 512² texture and 2 ms on 1024²; a flood fill of
 0.25 s. Textures up to 512² are the sweet spot for pixel art; 1024² works.
 
 ## FAQ
+
+**See-through pixels look solid.** Turn on **Pixel View**. With the *Workbench* render engine Blender has
+no Material Preview, so Pixel View falls back to Solid, where a pixel is either shown or cut out: switch the
+render engine to EEVEE or Cycles. Semi-transparent pixels look grainy while the view moves and smooth out
+when it stops. Pixel View also affects a render made while it is on (flat colors).
 
 **Colors look washed out.** Blender's default view transform (AgX / Filmic) changes how colors look on
 screen. Pixel View switches the scene to *Standard*; without it, set *Render Properties > Color Management >
