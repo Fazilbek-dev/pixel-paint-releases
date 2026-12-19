@@ -125,8 +125,8 @@ preferences (at least 100 steps).
 
 The add-on can check for new versions and install them with one click (**Check for Updates** /
 **Install**). It only goes online when Blender's *Allow Online Access* is on
-(Preferences > System > Network), and only to read the public release list on GitHub. You can turn the
-automatic check off.
+(Preferences > System > Network), and only to read the latest release on GitHub. The downloaded file is checked
+(size and SHA-256) before it is installed. You can turn the automatic check off.
 
 ## Performance
 
