@@ -34,7 +34,9 @@ To update later, see [Updates](#updates).
 4. Click **Paint on Model** (or press **Ctrl+Alt+P** over the 3D View) and paint with the left mouse button
    on any model that has a pixel texture: the model under the mouse is the one painted. The button turns
    into **Stop Painting**; click it (or press Ctrl+Alt+P, Esc or right click) to stop. Painting on the model
-   works in Object Mode.
+   works in Object Mode. Only a click on a model with a pixel texture paints: a click anywhere else
+   (empty space, another object, the navigation gizmo, the sidebar) works as usual in Blender. While
+   painting you can still save (Ctrl+S), use the View pie (`) and other Ctrl / F-key shortcuts.
 5. Save the .blend. Painted textures are packed into the file automatically (can be turned off in the
    add-on preferences). **Pack** / **Save PNG** in the Texture panel do it by hand.
 
