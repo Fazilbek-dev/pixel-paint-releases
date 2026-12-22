@@ -81,6 +81,34 @@ packed into the .blend.
 Each stroke, shape or fill is one step; the Paint panel has **Undo** / **Redo** buttons too. The number of steps and the memory limit are in the add-on
 preferences (at least 100 steps).
 
+### Palettes
+
+The **Palette** panel (3D View and Image Editor) is a chart of ready colors, one row per hue from light to
+dark. Click a swatch to paint with it, also while the paint tool runs; the current color is framed.
+
+- **Color Chart**: full, clean colors. **Pastel**: soft, light ones. **Natural**: muted colors for wood,
+  stone, skin and plants.
+- **Your own palettes**: open the palette list and choose **New Palette**, then rename it in the *Name* field.
+  **+** adds the current color, **-** removes it. While a built-in palette is open, the heart button adds the
+  current color to the own palette you used last. Own palettes are saved in the .blend, as many as you like.
+- **Import Palette** (same list) reads `.gpl` files (GIMP, Aseprite, Krita) and `.hex` files (Lospec), up to
+  512 colors. **Export Palette** saves the palette shown now in either format: use it to move a palette to
+  another project or to share it.
+
+### Mirror modifier
+
+While a Mirror modifier is on, both sides of the model show the same pixels, so painting is symmetric: paint
+on the modeled half and the other half follows.
+
+After you **Apply** the modifier, each side gets its own pixels and is painted alone. This happens the next
+time the mouse is over the view with the paint tool on, or when you start the tool. The mirrored half moves
+to free space in the texture together with its picture, so the model looks the same as before.
+
+If the texture has no free space left, nothing is changed and the tool says so. Click **Pixel Paint > UV >
+Separate Mirrored Half**: after a confirmation it continues on a bigger texture (for example 128 x 64 instead
+of 64 x 64) with the same pixel size. The old texture is not changed. The same button also separates models
+whose Mirror was applied earlier.
+
 ## Flat texture (2D)
 
 - **Ctrl+Alt+T** with the mouse over the 3D View (or the **2D** button) opens the object's texture in that
