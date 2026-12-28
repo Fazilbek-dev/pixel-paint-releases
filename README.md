@@ -121,6 +121,31 @@ whose Mirror was applied earlier.
 - **Pixel Grid on Model** (3D sidebar) draws the texture's pixel grid on the model's surface. It is skipped
   with a note when the grid would be too dense to see.
 
+## Smooth painting
+
+Besides pixel art, the add-on prepares a model for soft, non-pixel painting with Blender's own brushes.
+
+1. Select a mesh. In **Pixel Paint > Texture**, switch the style from **Pixel** to **Smooth** and choose a
+   size (2048 is a good start).
+2. Click **Prepare for Smooth Painting**. The add-on cuts and unwraps the model, creates the texture and a
+   material that shows it. One **Ctrl+Z** takes all of it back.
+3. Click **Paint on Model**: this is Blender's *Texture Paint* mode, with its brushes, pressure and undo.
+
+**Automatic UVs.** Seams go where they are seen least: behind, below, on the inner sides of arms and legs.
+On a symmetric model they are the same left and right. *Margin* is the gap between UV islands in pixels, so
+that colors do not bleed into the neighbour. Object Scale is taken into account. The message at the bottom of
+the window tells how many islands came out, and warns when part of the surface is stretched or overlaps: that
+usually means doubled faces or faces inside the model. A model with a few thousand faces takes a few seconds,
+a dense sculpt longer.
+
+**Your UV map stays.** A model that already has UVs gets a second UV map, *Smooth UV*, and the new material
+uses it by name. If you prefer the UVs you have, set *UVs* to **Current UV Map**. When you export to a game
+engine, remember that it usually shows textures with the first UV map: remove the old map in *Object Data
+Properties > UV Maps* if you no longer need it, or choose the second UV channel in the engine's material.
+
+The pixel tools (pencil, fill, Pixel Unwrap and the others) work on pixel textures only and leave smooth
+textures alone.
+
 ## UV tools
 
 **Pixel Unwrap** (3D View, Edit Mode or Object Mode):
