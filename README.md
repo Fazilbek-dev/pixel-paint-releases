@@ -129,9 +129,37 @@ Besides pixel art, the add-on prepares a model for soft, non-pixel painting with
    size (2048 is a good start).
 2. Click **Prepare for Smooth Painting**. The add-on cuts and unwraps the model, creates the texture and a
    material that shows it. One **Ctrl+Z** takes all of it back.
-3. Click **Paint on Model**: this is Blender's *Texture Paint* mode, with its brushes, pressure and undo.
+3. Click **Paint on Model** and paint. This is Blender's own *Texture Paint* mode, so pen pressure, painting
+   across seams, symmetry (the X Y Z buttons in the header) and **Ctrl+Z** work as usual. **Stop Painting**
+   returns to Object Mode.
 
-**Automatic UVs.** Seams go where they are seen least: behind, below, on the inner sides of arms and legs.
+### The smooth brush
+
+While you paint, the **Brush** panel has everything in one place, in the 3D View and, after clicking **2D**, on
+the flat texture:
+
+| Tool | What it does |
+| --- | --- |
+| Paint | Paints with the current color. |
+| Eraser | Makes the texture transparent. |
+| Blur | Softens what is painted already. Go over the same place again for more; on the flat texture *Blur Radius* sets how far colors are mixed. |
+| Fill | On the model, one click colors all of it; on the flat texture, the connected area of similar color. To color a part: select its faces in Edit Mode, start painting, press **1** (Blender's face selection masking) and click. Press **1** again to paint everywhere. |
+
+- **Size, Softness, Strength**: softness 0 is a hard edge, 1 fades all the way from the center. Every tool
+  remembers its own values. In Blender 4 the size is shown as a radius.
+- The pen icons next to Size and Strength turn pen pressure on and off.
+- **Color**: the color field, the recent colors, the **Palette** panel below, or the eyedropper: click it, then
+  click the model.
+- Blender's shortcuts change the same brush: **F** size, **Shift+F** strength, **[** and **]** smaller and
+  bigger, **Shift+X** picks the color under the mouse.
+
+**Your own Texture Paint setup stays yours.** The panel paints with a brush of its own. When you stop, with the
+button, with Tab or through the mode menu, your brush, tool and settings are back as you left them. You can also
+pick any of Blender's brushes while painting; a tool button of the panel returns to the simple brush.
+
+### Automatic UVs
+
+Seams go where they are seen least: behind, below, on the inner sides of arms and legs.
 On a symmetric model they are the same left and right. *Margin* is the gap between UV islands in pixels, so
 that colors do not bleed into the neighbour. Object Scale is taken into account. The message at the bottom of
 the window tells how many islands came out, and warns when part of the surface is stretched or overlaps: that
